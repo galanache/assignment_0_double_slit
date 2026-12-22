@@ -1,6 +1,6 @@
 # Photon Evidence Lab — Assignment 0
 
-An interactive desktop double-slit experiment, built independently from scratch. The planned original design combines an optical bench, an intensity profile and individual detections that accumulate over time. **Current status: initial mathematical foundation only; the simulation and its interface are not implemented yet.**
+An interactive desktop double-slit experiment, built independently from scratch. The planned original design combines an optical bench, an intensity profile and individual detections that accumulate over time. **Current status: complex amplitudes and single-slit scalar diffraction; the simulation and its interface are not implemented yet.**
 
 ## Run the tests
 
@@ -24,7 +24,7 @@ python -m coverage json -o coverage.json
 python -m coverage html
 ```
 
-Open `htmlcov/index.html`. In `coverage.json`, separately require `covered_lines / num_statements` and `covered_branches / num_branches` of at least 0.99 (when a denominator is zero, that metric is not applicable). Run `python -m pydoc core.complex_value` for the currently implemented API. Committed HTML reports, the generated API documentation, and the illustrated user manual are planned milestone deliverables, not yet available.
+Open `htmlcov/index.html`. In `coverage.json`, separately require `covered_lines / num_statements` and `covered_branches / num_branches` of at least 0.99 (when a denominator is zero, that metric is not applicable). Run `python -m pydoc core.complex_value core.diffraction` for the currently implemented API. Committed HTML reports, the generated API documentation, and the illustrated user manual are planned milestone deliverables, not yet available.
 
 ## Architecture
 
@@ -33,14 +33,19 @@ Open `htmlcov/index.html`. In `coverage.json`, separately require `covered_lines
 - `ui/` (planned): a thin Tkinter application that presents service results and handles invalid entries.
 - `tests/`: independent unit tests, with integration tests to follow when services exist.
 
-This increment adds Cartesian complex amplitudes. An amplitude at phase θ is `(cos θ, sin θ)`. Adding amplitudes before computing their squared magnitude will model coherent interference in later increments; components and operation results must be finite.
+The core includes Cartesian complex amplitudes. An amplitude at phase θ is `(cos θ, sin θ)`. Adding amplitudes before computing their squared magnitude will model coherent interference in later increments; components and operation results must be finite.
+
+Scalar Fraunhofer diffraction now provides `sinc(x)` (including the continuous limit at zero), normalized single-slit field amplitude and relative intensity. The phase is `π (width / wavelength) sin(angle)`; the amplitude is its sinc and the intensity is its square. Width and wavelength use the same units; the angle is in radians in the forward half-plane. The model describes the far-field envelope, not near-field propagation or absolute intensity.
+
+Verified on December 22, 2026: 14 tests passed; core line coverage 57/57 and branch coverage 20/20.
 
 ## Remaining work
 
 - [x] Implement and test complex amplitudes from scratch.
-- [ ] Implement diffraction and an intensity grid.
+- [x] Implement scalar single-slit diffraction.
+- [ ] Implement coherent/which-path double-slit modes and an intensity grid.
 - [ ] Implement a seeded detection sampler and validated configuration/service.
 - [ ] Develop the optical bench, controls, intensity profile, and detection animation.
 - [ ] Complete integration testing, coverage and API reports, illustrated manual, and clean-install verification.
 
-Next step: add the small, standalone scalar diffraction model, including its limit at zero angle, before introducing the graphical interface.
+Next step: combine complex amplitudes with the single-slit envelope to model coherent and distinguishable two-slit interference.
