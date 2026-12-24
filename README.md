@@ -1,6 +1,6 @@
 # Photon Evidence Lab — Assignment 0
 
-An interactive desktop double-slit experiment, built independently from scratch. The planned original design combines an optical bench, an intensity profile and individual detections that accumulate over time. **Current status: complex amplitudes and single- and double-slit scalar diffraction; the simulation and its interface are not implemented yet.**
+An interactive desktop double-slit experiment, built independently from scratch. The planned original design combines an optical bench, an intensity profile and individual detections that accumulate over time. **Current status: complex amplitudes and single- and double-slit scalar diffraction and screen intensity sampling; the simulation and its interface are not implemented yet.**
 
 ## Run the tests
 
@@ -24,7 +24,7 @@ python -m coverage json -o coverage.json
 python -m coverage html
 ```
 
-Open `htmlcov/index.html`. In `coverage.json`, separately require `covered_lines / num_statements` and `covered_branches / num_branches` of at least 0.99 (when a denominator is zero, that metric is not applicable). Run `python -m pydoc core.complex_value core.diffraction core.interference` for the currently implemented API. Committed HTML reports, the generated API documentation, and the illustrated user manual are planned milestone deliverables, not yet available.
+Open `htmlcov/index.html`. In `coverage.json`, separately require `covered_lines / num_statements` and `covered_branches / num_branches` of at least 0.99 (when a denominator is zero, that metric is not applicable). Run `python -m pydoc core.complex_value core.diffraction core.interference core.screen` for the currently implemented API. Committed HTML reports, the generated API documentation, and the illustrated user manual are planned milestone deliverables, not yet available.
 
 ## Architecture
 
@@ -39,16 +39,18 @@ Scalar Fraunhofer diffraction now provides `sinc(x)` (including the continuous l
 
 Two identical slits separated center-to-center by at least their width add opposing-phase complex fields in coherent mode and add intensities in distinguishable mode. Both modes use the coherent central maximum as the intensity reference (1 for coherent, 0.5 for distinguishable).
 
-Verified on December 24, 2026: 17 tests passed; core line coverage 73/73 and branch coverage 26/26.
+The screen profile divides a finite screen into 1–100,000 equal-width bins and evaluates the chosen slit model at each bin center using the angle atan2(position, distance). The result is a relative intensity profile, not yet a probability distribution or detection sampler.
+
+Verified on December 24, 2026: 20 tests passed; core line coverage 97/97 and branch coverage 38/38.
 
 ## Remaining work
 
 - [x] Implement and test complex amplitudes from scratch.
 - [x] Implement scalar single-slit diffraction.
 - [x] Implement coherent/which-path double-slit modes.
-- [ ] Implement an intensity grid.
+- [x] Implement an intensity grid.
 - [ ] Implement a seeded detection sampler and validated configuration/service.
 - [ ] Develop the optical bench, controls, intensity profile, and detection animation.
 - [ ] Complete integration testing, coverage and API reports, illustrated manual, and clean-install verification.
 
-Next step: sample the intensity on a grid representing the detection screen.
+Next step: convert the screen intensity grid into a probability distribution and implement seeded detection sampling.
